@@ -55,9 +55,8 @@ export default function AboutPage() {
       </p>
       <p>
         Where tools and platforms behave differently — cron flavors, or browsers versus Node.js — a guide
-        says which one an example applies to. Cron expressions and several code samples in the guides are
-        also covered by automated tests in the site&apos;s code, which fail if an example stops matching
-        what the guide says. When two guides end up answering the same question, we merge them into one
+        says which one an example applies to. Some cron expressions and code examples in the guides are
+        also checked by automated tests in the site&apos;s code. When two guides end up answering the same question, we merge them into one
         and redirect the old address to it.
       </p>
 
@@ -68,8 +67,8 @@ export default function AboutPage() {
         {ADSENSE_CLIENT && (
           <>
             {" "}
-            The tools are free and the site is supported by ads from Google AdSense. Ads never have access
-            to what you type into a tool.
+            The tools are free and the site is supported by ads from Google AdSense. What you type into a
+            tool stays in your browser and is not sent to us or to advertisers.
           </>
         )}{" "}
         See the{" "}

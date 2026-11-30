@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { pageMetadata } from "@/lib/page-metadata";
-import { CONTACT_EMAIL, SITE_NAME, TOOLS } from "@/lib/site-config";
+import { ADSENSE_CLIENT, CONTACT_EMAIL, SITE_NAME, TOOLS } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: `About — ${SITE_NAME}`,
@@ -53,6 +53,31 @@ export default function AboutPage() {
         and similar questions that come up while coding. Each guide is reviewed before it is published and
         links to the tool it is about, so you can try the example right away.
       </p>
+      <p>
+        Where tools and platforms behave differently — cron flavors, or browsers versus Node.js — a guide
+        says which one an example applies to. Cron expressions and several code samples in the guides are
+        also covered by automated tests in the site&apos;s code, which fail if an example stops matching
+        what the guide says. When two guides end up answering the same question, we merge them into one
+        and redirect the old address to it.
+      </p>
+
+      <h2 className={h2Class}>Independence{ADSENSE_CLIENT ? " and funding" : ""}</h2>
+      <p>
+        {SITE_NAME} is an independent site. It is not affiliated with the companies, projects or standards
+        bodies behind the formats it covers, and no one pays to be mentioned in a guide.
+        {ADSENSE_CLIENT && (
+          <>
+            {" "}
+            The tools are free and the site is supported by ads from Google AdSense. Ads never have access
+            to what you type into a tool.
+          </>
+        )}{" "}
+        See the{" "}
+        <Link href="/privacy" className={linkClass}>
+          privacy policy
+        </Link>{" "}
+        for details.
+      </p>
 
       <h2 className={h2Class}>Corrections and feedback</h2>
       <p>
@@ -65,6 +90,11 @@ export default function AboutPage() {
           contact page
         </Link>
         . We fix confirmed errors, and corrected guides show an &quot;Updated&quot; date.
+      </p>
+      <p>
+        It helps to include the input you used and the result you expected. Please don&apos;t send real
+        secrets such as production tokens, passwords or private keys — a made-up example that shows the
+        same problem is enough.
       </p>
     </Container>
   );

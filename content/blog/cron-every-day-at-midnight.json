@@ -123,7 +123,7 @@
     },
     {
       "type": "p",
-      "text": "For jobs that run more often than daily, see [cron every 5 minutes](/blog/cron-every-5-minutes)."
+      "text": "For jobs that run more often than daily, see [cron every 5 minutes](/blog/cron-every-5-minutes-and-other-minute-intervals)."
     },
     {
       "type": "h2",

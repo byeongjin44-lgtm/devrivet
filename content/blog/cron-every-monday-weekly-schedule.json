@@ -208,7 +208,7 @@
     },
     {
       "type": "p",
-      "text": "If you need a daily job instead, see [Cron Every Day at Midnight](/blog/cron-every-day-at-midnight). For shorter intervals, see [cron every 5 minutes](/blog/cron-every-5-minutes)."
+      "text": "If you need a daily job instead, see [Cron Every Day at Midnight](/blog/cron-every-day-at-midnight). For shorter intervals, see [cron every 5 minutes](/blog/cron-every-5-minutes-and-other-minute-intervals)."
     },
     {
       "type": "h2",

@@ -196,7 +196,13 @@ describe("static HTML", () => {
     expect(text).toContain("Free developer tools that run in your browser");
     expect(text).toContain(`${TOOLS.length} fast, focused tools`);
     expect(text).toContain("No sign-up required");
-    expect(new Set(internal(hrefs(render("/"))))).toEqual(new Set(TOOLS.map((t) => t.path)));
+    const links = internal(hrefs(render("/")));
+    const guideLinks = links.filter((h) => POST_PATHS.includes(h));
+    expect(new Set(links)).toEqual(new Set([...TOOLS.map((t) => t.path), "/blog", ...guideLinks]));
+    // A spread of recent guides: up to 5, at most one per tool.
+    expect(guideLinks.length).toBe(Math.min(5, new Set(POSTS.map((p) => p.relatedTool)).size));
+    const guideTools = guideLinks.map((h) => POSTS.find((p) => blogPath(p.slug) === h)!.relatedTool);
+    expect(new Set(guideTools).size).toBe(guideTools.length);
   });
 
   it.each(TOOLS.map((t) => t.path))("%s has its explanation content in the static HTML", (path) => {
@@ -211,7 +217,7 @@ describe("static HTML", () => {
   it("about page lists every tool from the registry, the blog and how to report errors", () => {
     const html = render("/about");
     expect(pageText("/about")).toContain(`free collection of ${TOOLS.length} focused`);
-    expect(new Set(internal(hrefs(html)))).toEqual(new Set([...TOOLS.map((t) => t.path), "/blog", "/contact"]));
+    expect(new Set(internal(hrefs(html)))).toEqual(new Set([...TOOLS.map((t) => t.path), "/blog", "/contact", "/privacy"]));
     expect(hrefs(html)).toContain("mailto:contact@devrivettools.com");
   });
 
@@ -453,7 +459,7 @@ describe("blog posts", () => {
   }
 
   it.each([
-    ["cron-every-5-minutes", ["*/5 * * * *", "*/5 9-17 * * 1-5", "2-59/5 * * * *", "*/7 * * * *"]],
+    ["cron-every-5-minutes-and-other-minute-intervals", ["*/5 * * * *", "*/5 9-17 * * 1-5", "2-59/5 * * * *", "*/7 * * * *", "0-59/15 * * * *"]],
     ["cron-every-day-at-midnight", ["0 0 * * *", "0 15 * * *", "0 5 * * *", "59 23 * * *"]],
     ["cron-every-monday-weekly-schedule", ["0 9 * * 1", "0 0 * * 1", "0 14 * * 1", "0 22 * * 0"]],
   ])("%s only documents valid cron expressions", (slug, expected) => {

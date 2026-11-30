@@ -1,12 +1,27 @@
 import { Container } from "@/components/layout/Container";
 import { JsonLd } from "@/components/JsonLd";
+import Link from "next/link";
 import { ToolCard } from "@/components/ToolCard";
+import { blogPath, getAllPosts, getPostTool, type BlogPost } from "@/lib/blog";
 import { pageMetadata } from "@/lib/page-metadata";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, TOOLS, TOOL_GROUPS } from "@/lib/site-config";
 
 export const metadata = pageMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/" });
 
+/** Newest guides, at most one per tool, so the homepage shows a spread of topics. */
+function featuredGuides(limit = 5): BlogPost[] {
+  const seen = new Set<string | undefined>();
+  return getAllPosts()
+    .filter((post) => {
+      if (seen.has(post.relatedTool)) return false;
+      seen.add(post.relatedTool);
+      return true;
+    })
+    .slice(0, limit);
+}
+
 export default function Home() {
+  const guides = featuredGuides();
   return (
     <Container className="flex flex-1 flex-col gap-10 py-12">
       <JsonLd
@@ -40,6 +55,31 @@ export default function Home() {
           </div>
         </section>
       ))}
+      {guides.length > 0 && (
+        <section className="flex flex-col gap-4">
+          <h2 className="text-sm font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+            Latest guides
+          </h2>
+          <ul className="flex flex-col divide-y divide-zinc-200 rounded-lg border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+            {guides.map((post) => {
+              const tool = getPostTool(post);
+              return (
+                <li key={post.slug} className="p-4">
+                  <h3 className="font-medium text-zinc-900 dark:text-zinc-50">
+                    <Link href={blogPath(post.slug)} className="hover:underline">
+                      {post.title}
+                    </Link>
+                  </h3>
+                  {tool && <p className="mt-1 text-xs text-zinc-500">{tool.name}</p>}
+                </li>
+              );
+            })}
+          </ul>
+          <Link href="/blog" className="text-sm font-medium text-zinc-900 underline dark:text-zinc-50">
+            All guides →
+          </Link>
+        </section>
+      )}
     </Container>
   );
 }

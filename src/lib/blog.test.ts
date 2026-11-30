@@ -60,7 +60,7 @@ describe("content/blog", () => {
   });
 
   it("links posts to their tool", () => {
-    expect(getPostsForTool("cron-generator").map((p) => p.slug)).toContain("cron-every-5-minutes");
+    expect(getPostsForTool("cron-generator", Infinity).map((p) => p.slug)).toContain("cron-every-5-minutes-and-other-minute-intervals");
   });
 
   it("related posts: same tool first, then same category, then newest; never the post itself", () => {
@@ -76,7 +76,7 @@ describe("content/blog", () => {
   });
 
   it("real cron posts recommend each other first", () => {
-    const post = getAllPosts().find((p) => p.slug === "cron-every-5-minutes")!;
+    const post = getAllPosts().find((p) => p.slug === "cron-every-5-minutes-and-other-minute-intervals")!;
     expect(getRelatedPosts(post).slice(0, 2).map((p) => p.relatedTool)).toEqual(["cron-generator", "cron-generator"]);
   });
 });

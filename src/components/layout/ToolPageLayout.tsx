@@ -18,7 +18,8 @@ type ToolPageLayoutProps = {
 export function ToolPageLayout({ title, description, path, tool, info }: ToolPageLayoutProps) {
   const relatedTools = getRelatedTools(path);
   const toolSlug = TOOLS.find((t) => t.path === path)?.slug;
-  const guides = toolSlug ? getPostsForTool(toolSlug) : [];
+  // Every guide for the tool, so no guide is left without a link from its tool page.
+  const guides = toolSlug ? getPostsForTool(toolSlug, Infinity) : [];
   return (
     <Container className="flex flex-1 flex-col gap-8 py-10">
       <JsonLd

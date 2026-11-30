@@ -3,6 +3,7 @@
   "title": "Cron Every 5 Minutes: */5 * * * * and Other Minute Intervals",
   "description": "Use */5 * * * * to run cron every 5 minutes. Covers the step syntax, 15 and 10 minute intervals, and the hour-field mistake that runs jobs every 5 hours.",
   "published": "2026-11-21",
+  "updated": "2026-11-30",
   "relatedTool": "cron-generator",
   "body": [
     {
@@ -61,6 +62,10 @@
         "Every 30 minutes: `*/30 * * * *` or `0,30 * * * *`",
         "Once an hour, at minute 0: `0 * * * *`"
       ]
+    },
+    {
+      "type": "p",
+      "text": "For schedules measured in hours, such as `0 */2 * * *` (every 2 hours, on the hour), see [Cron Every 2 Hours](/blog/cron-every-2-hours-expression)."
     },
     {
       "type": "h2",
@@ -122,6 +127,10 @@
     },
     {
       "type": "p",
+      "text": "If you want the same gap all day, pick a step that divides 60 evenly: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20 or 30."
+    },
+    {
+      "type": "p",
       "text": "If you need a steady interval that carries across hours, cron's minute field is not the right tool. Use a scheduler that supports fixed delays, or run a loop that sleeps between runs."
     },
     {
@@ -156,7 +165,8 @@
       "type": "ul",
       "items": [
         "A 5-minute job that takes longer than 5 minutes will overlap with the next run unless your scheduler or script prevents it. Use a lock file or check for a running process before starting.",
-        "Check the time zone your scheduler uses. Cron times usually follow the server's configured zone unless your platform says otherwise.",
+        "Hosted schedulers do not always fire exactly on the boundary. A busy platform can start a run late, so don't rely on a 5-minute job running at the exact second.",
+        "Check the time zone your scheduler uses. Classic cron follows the server's configured zone, while many hosted schedulers use UTC. Read your platform's documentation, especially around daylight saving time changes.",
         "Confirm the field count. A six-field expression with seconds will be misread by a five-field parser, and the reverse is also true.",
         "Cron jobs run with a minimal environment. Use absolute paths in the command, and set any environment variables the job needs."
       ]
@@ -172,6 +182,19 @@
     {
       "type": "p",
       "text": "Restrict the hour field. For example, `*/5 9-17 * * *` runs every 5 minutes from 09:00 through 17:55. The minute step stays in the minute field, and the hour range goes in the hour field."
+    },
+    {
+      "type": "p",
+      "text": "To limit it to working days as well, add a day-of-week range:"
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "text": "*/5 9-17 * * 1-5"
+    },
+    {
+      "type": "p",
+      "text": "This runs every 5 minutes from 09:00 through 17:55, Monday to Friday. The hour range `9-17` includes the whole 17:00 hour, so the last run of the day is at 17:55, not 17:00. If you want the last run at 17:00, use `*/5 9-16 * * 1-5` plus a separate `0 17 * * 1-5` line."
     },
     {
       "type": "h3",
@@ -191,11 +214,11 @@
     },
     {
       "type": "h3",
-      "text": "Can I run a job every 90 seconds with cron?"
+      "text": "Can cron run a job every 5 seconds or every 90 seconds?"
     },
     {
       "type": "p",
-      "text": "Not with standard five-field cron, because its smallest unit is a minute. Use a scheduler with second-level support, or run a loop with a sleep between runs."
+      "text": "Not with standard five-field cron, because its smallest unit is one minute. It cannot run anything more often than once a minute, and it cannot repeat on an interval that is not a whole number of minutes. Use a scheduler with second-level support, or a long-running process that sleeps between runs."
     }
   ]
 }

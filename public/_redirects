@@ -1,0 +1,3 @@
+# Merged duplicate posts (301 = permanent). Format: https://developers.cloudflare.com/pages/configuration/redirects/
+/blog/cron-every-5-minutes /blog/cron-every-5-minutes-and-other-minute-intervals 301
+/blog/cron-every-5-minutes/ /blog/cron-every-5-minutes-and-other-minute-intervals 301
